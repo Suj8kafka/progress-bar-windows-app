@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Yearbar.Core/Yearbar.Core.csproj" />
+    <Project Path="src/Yearbar/Yearbar.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Yearbar.Core.Tests/Yearbar.Core.Tests.csproj" />
+  </Folder>
+</Solution>

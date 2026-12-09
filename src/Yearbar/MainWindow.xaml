@@ -1,0 +1,143 @@
+<Window x:Class="Yearbar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yearbar"
+        Icon="Assets/Yearbar.ico"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Height"
+        Width="340"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Window.Resources>
+        <Style x:Key="DetailLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="DetailValue" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,3,0,0" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            MouseLeftButtonDown="OnDragSurfaceMouseDown">
+        <StackPanel Margin="20,11,20,20">
+            <Grid Margin="0,0,-6,8">
+                <TextBlock Text="Yearbar"
+                           VerticalAlignment="Center"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           AutomationProperties.HeadingLevel="Level1" />
+                <Button HorizontalAlignment="Right"
+                        Width="32"
+                        Height="32"
+                        Click="OnHideClick"
+                        ToolTip="Hide widget"
+                        AutomationProperties.Name="Hide widget">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="ButtonSurface"
+                                    Background="Transparent"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
+                                <Path Data="M 0,0 L 8,8 M 8,0 L 0,8"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Stroke="{DynamicResource TextFillColorPrimaryBrush}"
+                                      StrokeThickness="1.25"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ButtonSurface" Property="Background"
+                                            Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="ButtonSurface" Property="Background"
+                                            Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="ButtonSurface" Property="BorderBrush"
+                                            Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <TextBlock x:Name="PercentageText"
+                       FontSize="47"
+                       FontWeight="SemiBold"
+                       Typography.NumeralAlignment="Tabular" />
+            <TextBlock x:Name="YearText" Style="{StaticResource DetailLabel}" Margin="1,0,0,0" />
+
+            <ProgressBar x:Name="YearProgressBar"
+                         Height="8"
+                         Margin="0,16,0,18"
+                         Maximum="100"
+                         Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                         Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                         BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                         AutomationProperties.Name="Year elapsed">
+                <ProgressBar.Template>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="PART_Track">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4" />
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="4" />
+                        </Grid>
+                    </ControlTemplate>
+                </ProgressBar.Template>
+            </ProgressBar>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Today" Style="{StaticResource DetailLabel}" />
+                    <TextBlock x:Name="DayPercentageText" Style="{StaticResource DetailValue}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="This month" Style="{StaticResource DetailLabel}" />
+                    <TextBlock x:Name="MonthPercentageText" Style="{StaticResource DetailValue}" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Margin="0,14,0,0">
+                    <TextBlock Text="Day of year" Style="{StaticResource DetailLabel}" />
+                    <TextBlock x:Name="DayText" Style="{StaticResource DetailValue}" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,14,0,0">
+                    <TextBlock Text="Days left"
+                               Style="{StaticResource DetailLabel}"
+                               ToolTip="Calendar days after today" />
+                    <TextBlock x:Name="DaysRemainingText" Style="{StaticResource DetailValue}" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
