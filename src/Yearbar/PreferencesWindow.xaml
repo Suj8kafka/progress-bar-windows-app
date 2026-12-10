@@ -1,0 +1,76 @@
+<Window x:Class="Yearbar.PreferencesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Yearbar"
+        Title="{x:Static local:App.PreferencesTitle}"
+        Icon="Assets/Yearbar.ico"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Height"
+        Width="396"
+        MaxHeight="530"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="SectionHeading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,4,20,16">
+            <Button x:Name="SaveButton" Content="_Save" MinWidth="82" Margin="0,0,8,0" IsDefault="True"
+                    Click="OnSave" />
+            <Button x:Name="CancelButton" Content="_Cancel" MinWidth="82" IsCancel="True" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="22,16,22,12">
+                <TextBlock Text="Appearance" Style="{StaticResource SectionHeading}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="146" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Content="_Theme" Target="{Binding ElementName=ThemeBox}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="ThemeBox" Grid.Column="1" Margin="0,0,0,6" AutomationProperties.Name="Theme" />
+                    <Label Grid.Row="1" Content="_Accent color" Target="{Binding ElementName=AccentBox}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="AccentBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" AutomationProperties.Name="Accent color" />
+                    <Label Grid.Row="2" Content="_Decimal places" Target="{Binding ElementName=PrecisionBox}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="PrecisionBox" Grid.Row="2" Grid.Column="1" AutomationProperties.Name="Decimal places" />
+                </Grid>
+
+                <TextBlock Text="Widget" Style="{StaticResource SectionHeading}" Margin="0,19,0,5" />
+                <CheckBox x:Name="TopmostBox" Content="Always _on top" />
+                <CheckBox x:Name="RemainingDaysBox" Content="Show _remaining days" />
+                <CheckBox x:Name="NearTaskbarBox" Content="Position next to the task_bar" />
+                <CheckBox x:Name="CompactStripBox" Content="Compact _strip at left of taskbar"
+                          ToolTip="Shows a slim year indicator just outside the taskbar, above its left end when the taskbar is at the bottom." />
+                <CheckBox x:Name="LiveUpdatesBox" Content="_Update percentages every second"
+                          ToolTip="Shows more decimal places so each second is visible." />
+
+                <TextBlock Text="Windows" Style="{StaticResource SectionHeading}" Margin="0,16,0,5" />
+                <CheckBox x:Name="TaskbarProgressBox" Content="Show _year progress in taskbar"
+                          ToolTip="Keeps Yearbar’s taskbar button and progress visible when you hide the widget." />
+                <CheckBox x:Name="StartupBox" Content="Start with _Windows" IsEnabled="False" />
+                <TextBlock x:Name="StartupExplanation" TextWrapping="Wrap" Margin="0,4,0,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

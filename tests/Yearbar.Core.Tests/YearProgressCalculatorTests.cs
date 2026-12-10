@@ -162,6 +162,22 @@ public sealed class YearProgressCalculatorTests
     }
 
     [TestMethod]
+    public void ChangingTheTimeZoneCanChangeTheLocalDayMonthAndYear()
+    {
+        var instant = new DateTimeOffset(2025, 1, 1, 1, 0, 0, TimeSpan.Zero);
+        var west = TimeZoneInfo.CreateCustomTimeZone("Test UTC-05", TimeSpan.FromHours(-5), "West", "West");
+
+        CalendarProgress utcReading = YearProgressCalculator.CalculateCalendar(instant, TimeZoneInfo.Utc);
+        CalendarProgress westReading = YearProgressCalculator.CalculateCalendar(instant, west);
+
+        Assert.AreEqual(2025, utcReading.Year.Year);
+        Assert.AreEqual(2024, westReading.Year.Year);
+        Assert.AreEqual(366, westReading.Year.DayOfYear);
+        Assert.AreEqual(20d / 24, westReading.DayFraction, 1e-12);
+        Assert.AreEqual((30 + 20d / 24) / 31, westReading.MonthFraction, 1e-12);
+    }
+
+    [TestMethod]
     public void HandlesTheLastRepresentableYear()
     {
         YearProgress progress = YearProgressCalculator.Calculate(DateTimeOffset.MaxValue, TimeZoneInfo.Utc);
